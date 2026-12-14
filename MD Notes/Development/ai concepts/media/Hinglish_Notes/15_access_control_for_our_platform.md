@@ -34,6 +34,28 @@ Board pe HTTP aur HTTPS dono likhe hain. HTTPS transit mein browser aur server k
 Gate par ID aur room ke access ko alag checkpoints samjho. Ek check pass hona agla check pass hone ki guarantee nahi deta.
 
 
+### Real-life example — Student portal mein mark sheet access
+
+Student login karta hai aur marks page open karta hai. Teacher bhi login karta hai aur marks edit kar sakta hai. Dono authenticated hain, par permissions different hain.
+
+1. Login request HTTPS par travel karti hai. Data-in-transit protection browser/server link ke liye hai.
+2. Backend identity verify karta hai. Password hashing one-way verification ka concept hai; stored hash ko original password ki tarah recover karne ki expectation nahi hoti.
+3. “Read my marks” aur “Edit another student's marks” different authorization decisions hain. Backend action aur target record dono consider karta hai.
+4. UI edit button hide kar sakti hai, par decision backend request par apply hota hai. Button visibility access proof nahi hai.
+5. Allowed request DB read/update kar sakti hai. Denied request target record change nahi karegi.
+6. DevTube example mein viewer access aur video deletion ko same roles distinction ke saath map karo.
+
+Real-life ID badge person ki identity batata hai. Badge se staff-only room khol sakte ho ya nahi, woh authorization decide karta hai.
+
+### Markdown diagram
+
+```mermaid
+flowchart TD
+  N0["Request over HTTPS"] --> N1["Backend authenticates identity"] --> N2["Backend checks permission"] --> N3["Allowed action touches DB"] --> N4["Response"]
+```
+
+Plain-text flow: Request over HTTPS → Backend authenticates identity → Backend checks permission → Allowed action touches DB → Response.
+
 ## Code/Formula Breakdown
 
 Protected request ka flow: HTTPS request → authentication → authorization → allowed action → response. Hash password verification mein kaam aata hai aur HTTPS data transfer ke time protection deta hai.

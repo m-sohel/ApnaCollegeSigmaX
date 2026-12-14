@@ -6,7 +6,7 @@ SigmaX ke screenshots aur supplied lecture resources par based 35 Roman Hinglish
 
 ## Detailed Notes (with analogies)
 
-Ise course playlist samjho. Har link ek lecture ya sidebar resource kholta hai. Har note mein detailed explanation, worked examples, step-by-step breakdown aur revision points milenge. Original board screenshots relevant lecture mein inline hain. Final architecture mein PDF ka actual figure bhi embedded hai.
+Ise course playlist samjho. Har link ek lecture ya sidebar resource kholta hai. Har note mein detailed explanation, worked examples, step-by-step breakdown aur revision points milenge. Original board screenshots relevant lecture mein inline hain. Final architecture mein PDF ka actual figure bhi embedded hai. Har numbered note mein real-life walkthrough aur Mermaid Markdown diagram hai. Mermaid rendering unavailable ho toh diagram ke neeche plain-text flow use karo.
 
 ### 2. Understanding AI Fundamentals
 
@@ -54,7 +54,7 @@ Ise course playlist samjho. Har link ek lecture ya sidebar resource kholta hai. 
 
 ## Code/Formula Breakdown
 
-Code examples mein Hinglish comments aur diagrams mein step-by-step arrows diye hain. Har note ke end mein original local sources ke links hain. Part 2 ke liye prompt PDF se exercises explain ki hain, kyunki visible live demo Part 1 ka hai. Sirf title wali entries mein concept recaps ya self-checks diye hain. **Attention is All You Need** ki PDF folder mein available nahi thi.
+Code examples mein Hinglish comments aur diagrams mein step-by-step arrows diye hain. Har note ke end mein original local sources ke links hain. Part 2 ke liye prompt PDF se exercises explain ki hain, kyunki visible live demo Part 1 ka hai. Sirf title wali entries mein concept recaps ya self-checks diye hain. Course folder mein paper ki copy available nahi thi. [Attention is All You Need](06_attention_is_all_you_need.md) ka detailed walkthrough ab publicly available original paper se linked hai.
 
 [Course sidebar 1](../001.png) · [Course sidebar 2](../002.png) · [Course sidebar 3](../003.png) · [Course sidebar 4](../004.png) · [Course sidebar 5](../005.png)
 
@@ -62,5 +62,5 @@ Code examples mein Hinglish comments aur diagrams mein step-by-step arrows diye 
 
 ## Key Takeaways
 
-- Numbered links follow karo aur quick revision ke liye har note ke **Key Takeaways** padho.
+- First reading mein diagram aur real-life walkthrough saath follow karo. Quick revision ke liye **Key Takeaways** aur worked example dekho.
 - PromptShop mein PDF ka ₹499/₹40 practice rule aur starter ka $75/$5 rule apne respective notes mein check karo.

@@ -27,6 +27,28 @@ Ise assignment brief samjho. Topic ke saath audience, scope aur expected submiss
 Analogy: assignment pehle bas topic deta hai. Audience, scope, submission form aur time limit add hone par expected deliverable clear hota hai.
 
 
+### Real-life example — Local tiffin service database design review
+
+Single-city food delivery MVP owner orders aur restaurant menus manage karwana chahta hai. Design answer ko project constraints se review karo.
+
+1. Task and role set karo, phir context mein MongoDB/Mongoose and the three roles capture karo. Owner menu/status, customer order tracking, admin role.
+2. Delivery restaurants handle karti hain, so separate driver workflow is brief mein requested nahi. Cash on delivery specified hai.
+3. Format: collection table, relationships explanation, Order schema only. This lets junior review design before committing to code.
+4. Assume menu item earlier ₹90, two units order hue, order line stores 90 and quantity 2. Menu baad mein ₹110. Old line 180 rahe, 220 tab hoga jab new order updated price par place ho.
+5. Every embedding/reference choice justify karo. Snapshot order ke andar history preserve kar sakta hai, restaurant reference from order existing restaurant data connect kar sakta hai. Ye illustration hai, PDF complete schema answer provide nahi karti.
+6. Review deadline and cap: two-week junior scope, no more than six collections.
+
+Old order total verify karna concrete requirement hai. “Use MongoDB” alone historical order behavior express nahi karta.
+
+### Markdown diagram
+
+```mermaid
+flowchart TD
+  N0["Task"] --> N1["Role"] --> N2["Context"] --> N3["Format"] --> N4["Constraints"] --> N5["Review answer against brief"]
+```
+
+Plain-text flow: Task → Role → Context → Format → Constraints → Review answer against brief.
+
 ## Code/Formula Breakdown
 
 `Order` snapshot ka meaning: order place karte waqt item price Order mein save karo. Baad mein menu price update ho toh old order apna saved price dikhata hai. PDF format example actual schema code ka request hai.

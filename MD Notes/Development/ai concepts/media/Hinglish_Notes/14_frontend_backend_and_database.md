@@ -28,6 +28,28 @@ Pehle browser app load karta hai. Fir React ko video list dikhane ke liye data c
 Restaurant analogy mein menu/UI frontend, order handle karne ki process backend aur stored ingredients DB jaisa role play karte hain.
 
 
+### Real-life example — Library website par available books dekhna
+
+Student “Available books” tab click karta hai. Browser ko latest availability dikhani hai. Book records page ke saath permanently hard-code karne ki jagah DB mein maintain hote hain.
+
+1. React shows tab, loading state aur then book cards. Ye front-end presentation aur interaction hai.
+2. Browser API ke through data maangta hai. API path supported contract hai; user ko DB credentials dene ki zaroorat nahi.
+3. Express route backend logic run karta hai. Backend deciding rules ko apply kar sakta hai, jaise available record return karna.
+4. Node runtime mein backend MongoDB se matching data read karta hai. Field missing ya empty result ho toh backend meaningful response banata hai.
+5. React received data render karta hai. Database record update ne UI change ko possible banaya. Screen pe dekhne ke liye frontend ko updated response chahiye.
+6. Same sequence DevTube mein book records ki jagah video records aur example endpoint GET /api/videos use karta hai.
+
+Agar API correct records return karti hai par UI stale hai, frontend update inspect karo. Agar API records hi missing hain, backend/database trace karo.
+
+### Markdown diagram
+
+```mermaid
+flowchart TD
+  N0["React browser"] --> N1["Express API route"] --> N2["Node backend run"] --> N3["MongoDB records"] --> N4["JSON response"] --> N5["React updates visible list"]
+```
+
+Plain-text flow: React browser → Express API route → Node backend run → MongoDB records → JSON response → React updates visible list.
+
 ## Code/Formula Breakdown
 
 1. Browser `GET /api/videos` bhejta hai.

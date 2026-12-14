@@ -33,6 +33,27 @@ Source prompt “Write an email about the project delay.” hai. Chat reply card
 PDF ka vague technical prompt “My code is not working. Fix it.” ke saath 200 lines dikhata hai. Detailed prompt symptom aur evidence ko alag karta hai. POST success milne par frontend update inspect karna reasonable hai. Exact fix component inspect karke confirm karo.
 
 
+### Real-life example — Client update aur UI bug ko real tickets ki tarah read karo
+
+Project email aur React to-do issue supplied lecture ke examples hain. Dono ka deliverable different hai, lekin good brief mein facts and expected output clear hain.
+
+1. Email draft ko acceptance list se review karo: Mr. Sharma, original date 10 Dec, revised 20 Dec, payment gateway security testing, polite apology, customer safety, call offer, clear subject, under 150 words.
+2. Generic email template mein placeholders useful hain jab manager abhi exact dates nahi jaanta. Sending ke time every placeholder fill aur date check karni hogi.
+3. To-do case mein POST 201 proves response status, and payload new task confirmation gives debugging evidence. Test UI receives response and updates list state.
+4. Reload par data available hona clues deta hai ki persistence likely working hai. Exact issue component code confirm karega.
+5. Review output itself: why, changed lines, existing structure retained, immediate appearance after Add Task.
+
+Prompt detail ka measure length se pehle relevance hai. Correct stack, copied evidence aur requested format output usable banate hain.
+
+### Markdown diagram
+
+```mermaid
+flowchart TD
+  N0["Vague request"] --> N1["Add evidence and audience"] --> N2["Specify format and limits"] --> N3["Draft or proposed fix"] --> N4["Verify acceptance checklist"]
+```
+
+Plain-text flow: Vague request → Add evidence and audience → Specify format and limits → Draft or proposed fix → Verify acceptance checklist.
+
 ## Code/Formula Breakdown
 
 Good debugging prompt ke parts

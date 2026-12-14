@@ -6,7 +6,7 @@ Generative AI, ya GenAI, input ke basis par text, image ya code jaisa output ban
 
 ## Detailed Notes (with analogies)
 
-Source mein lecture ka title dikh raha hai. Neeche usi topic ka short concept recap hai.
+Source mein lecture ka title dikh raha hai. Neeche usi topic ka concept walkthrough aur real-life application hai.
 
 Prompt mein tum batate ho ki kya chahiye. Model training ke dauran seekhe patterns use karke response generate karta hai. Socho tum kisi dost ko email ke liye brief dete ho aur woh ek draft bana deta hai.
 
@@ -26,6 +26,27 @@ Model training se patterns seekhta hai. Current prompt mein tum jo specific fact
 
 Ek dost ko email ka format aata hai. Tum “delay ka email” bologe toh woh ek basic draft bana dega. Usko client aur dates pata hongi toh woh actual situation ke hisaab se draft karega. GenAI ke saath prompt detail ka role isi tarah socho.
 
+
+### Real-life example — Canteen menu update ko poster copy mein badalna
+
+Canteen har Monday menu change karti hai. Staff ko same details se noticeboard headline, student WhatsApp text aur short English menu description chahiye. GenAI se ye three drafts generate karwa sakte ho.
+
+1. Source list do: Monday lunch menu, timings 12–2, veg option aur prices. Ye factual inputs hain.
+2. Har output ke liye audience aur format specify karo. Noticeboard text scan karne layak ho, WhatsApp copy short ho aur English menu description simple ho.
+3. Model same facts ko three styles mein present kar sakta hai. Style generation mein words change honge, timings aur prices stable rehne chahiye.
+4. Missing detail ke liye explicit instruction do. Agar allergen information supplied nahi hai, draft mein unconfirmed mention karo.
+5. Staff member line by line facts check karta hai. Changed wording ko approve karna aur accurate prices approve karna different decisions hain.
+
+Rewrite mein variation allowed hai. Fact extraction mein exact evidence important hai. Same model se dono kaam kara sakte ho agar prompt mein goal clear ho.
+
+### Markdown diagram
+
+```mermaid
+flowchart TD
+  N0["Menu facts"] --> N1["Prompt with format"] --> N2["Generated drafts"] --> N3["Compare facts with source"] --> N4["Approved copy"]
+```
+
+Plain-text flow: Menu facts → Prompt with format → Generated drafts → Compare facts with source → Approved copy.
 
 ## Code/Formula Breakdown
 

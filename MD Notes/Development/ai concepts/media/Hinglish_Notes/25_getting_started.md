@@ -28,6 +28,27 @@ Screenshot title slide hai. Agle supplied lesson examples mein email drafting au
 Source ek title slide hai. Ye dialogue supplied later cart prompt se guided practice hai. Ise teammate ko specific assignment dene jaisa samjho.
 
 
+### Real-life example — Apne first code-help conversation ko structure karna
+
+React registration form submit ho raha hai par success message refresh se pehle visible nahi. Isko vague complaint se focused conversation mein convert karte hain.
+
+1. Start with task: explain why success UI stale hai after successful request.
+2. Stack and evidence share: React client, Express backend, request successful, no console error, relevant handler aur render conditions.
+3. Expected output specify: cause explain, minimal change, no unrelated edit.
+4. AI asks current handler or state details, toh relevant excerpt do and observed network response se cross-check karo.
+5. Fix verify: submit once, immediate message, error case unchanged, no refresh needed. This completes one conversational loop.
+
+First response useful hypothesis de sakta hai. Actual state transition inspect karke fix accept karo.
+
+### Markdown diagram
+
+```mermaid
+flowchart TD
+  N0["Describe symptom"] --> N1["Add code and evidence"] --> N2["Agree output"] --> N3["Follow up"] --> N4["Verify app"]
+```
+
+Plain-text flow: Describe symptom → Add code and evidence → Agree output → Follow up → Verify app.
+
 ## Code/Formula Breakdown
 
 Practice flow: task batao → AI ka first response padho → jo detail missing hai woh add karo → final output review karo.

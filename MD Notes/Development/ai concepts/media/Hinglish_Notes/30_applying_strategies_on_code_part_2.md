@@ -34,6 +34,32 @@ Prompt options ka behavior, ease, accidental click protection aur beginner recom
 Empty cart case pehle check karo. Payment threshold case second. Baaki whole non-negative subtotals paid shipping message return karte hain. Function client utility se export ho, UI connection exercise mein abhi requested nahi hai.
 
 
+### Real-life example — Browse, sort, and pay at the boundary
+
+Store user filters Stationery, sorts by name, and checks shipping for a cart right at ₹499. These exercise steps demonstrate three different verification styles.
+
+1. Inspect starter's filter and sorting chain; identify comparator path before edits.
+2. Add name comparator while keeping Featured and price choices. Manual test filter first and then sort; also switch to an existing choice.
+3. Shipping equality compare: 498 fails >=499, 499 passes by equality, 500 passes by greater-than. Empty cart message has its own branch.
+4. Clear cart decision: immediate simple; confirmation offers cancel; Undo requires preserving earlier cart temporarily. Ask easy build and accidental click recovery questions before picking.
+5. Few-shot chart verifies exact strings. If same number appears in cents in starter, don't reuse rupee exercise threshold unchanged.
+6. Report scope, code evidence and tests separately. Original live screenshot shows Part 1; Part 2 practice follows supplied PDF exercises.
+
+Build passing verifies buildability. It does not by itself test alphabetical order, empty text, or boundary shipping rule.
+
+### Markdown diagram
+
+```mermaid
+flowchart TD
+  A["Shipping message request"] --> B{"Subtotal is zero?"}
+  B -->|"Yes"| C["Your cart is empty."]
+  B -->|"No"| D{"Subtotal is at least 499 rupees?"}
+  D -->|"Yes"| E["You qualify for free shipping."]
+  D -->|"No"| F["Shipping costs 40 rupees."]
+```
+
+Plain-text flow: Inspect current behavior → Agree change → Implement small change → Check interactions → Test exact boundaries → Report.
+
 ## Code/Formula Breakdown
 
 Shipping exercise rule **₹499 ya zyada → free**, warna **₹40**. Is exercise mein threshold check `subtotal >= 499` hai. Starter repo ke actual cents rule ko [Code used in Lecture](34_code_used_in_lecture.md) mein dekho.

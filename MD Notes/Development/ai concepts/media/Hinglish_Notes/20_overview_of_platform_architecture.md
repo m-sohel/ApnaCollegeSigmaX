@@ -33,6 +33,44 @@ Parcel tracking ki tarah har stop follow karo. Diagram padhna easy ho jaayega.
 PDF ka clean diagram DNS ko client se, client ko WAF se, WAF ko Gateway se aur Gateway ko Load Balancer se vertical arrows se connect karta hai. Servers dotted group mein hain. Redis aur database group ke neeche arrows se connected hain. Gateway ki side mein Rate Limiting aur examples `GET /api/videos`, `DELETE /api/videos/v1` dikhte hain.
 
 
+### Real-life example — DevTube home page aur admin action ko end-to-end trace karo
+
+Ek viewer video list load karta hai. Usi app ke admin ke paas ek specific video delete karne ka request hai.
+
+1. Both start from browser and resolve DNS and service port. Request and response arrows directions reverse hain.
+2. WAF filtering ke baad API Gateway route handling and rate limiting applies. Successful request Load Balancer se healthy instance tak jaati hai.
+3. List backend se Redis cache hit par data le sakti hai. Cache miss par DB read. Delete ka permission check backend par hota hai aur allowed mutation DB par.
+4. Backend cache currently stale list rakhta ho toh application ko write ke baad cache handling chahiye. Figure cache and DB links show karti hai, invalidation policy diagram mein specified nahi hai.
+5. Response gateway path se return hota hai. Browser list data ya action result render karta hai.
+6. Diagram labels revise karo: client/frontend, WAF, API Gateway, Rate Limiting, Load Balancer, Servers 1–4 with Auth/Backend, Redis and DB. DNS lookup request routing se pehle hai.
+
+Ek trace app ka normal happy path dikhata hai. Each box ka failure result user ko different reason se error or delay de sakta hai.
+
+### Markdown diagram
+
+```mermaid
+flowchart LR
+  DNS["DNS lookup"] -->|"Resolved IP"| C["Client uses IP and port"]
+  C --> W["WAF"]
+  W --> G["API Gateway"]
+  G -.-> R["Rate limiting"]
+  G --> L["Load Balancer"]
+  L --> S1["Server 1 with AUTH"]
+  L --> S2["Server 2 with AUTH"]
+  L --> S3["Server 3 with AUTH"]
+  L --> S4["Server 4 with AUTH"]
+  S1 <--> K["Redis cache"]
+  S2 <--> K
+  S3 <--> K
+  S4 <--> K
+  S1 <--> D["Database"]
+  S2 <--> D
+  S3 <--> D
+  S4 <--> D
+```
+
+Plain-text flow: DNS and browser → WAF → Gateway with rate limit → Load Balancer → Chosen backend AUTH → Redis or DB → Browser response.
+
 ## Code/Formula Breakdown
 
 `DNS → Client` address lookup ko represent karta hai. Request flow `Client → WAF → API Gateway → Load balancer → Backend` hai. Backend `⇄ Redis` aur `⇄ DB` baat karta hai. `GET /api/videos`, `DELETE /api/videos/v1`, `50–100 ms`, `<10 ms` aur rate-limit example board ke annotations hain.

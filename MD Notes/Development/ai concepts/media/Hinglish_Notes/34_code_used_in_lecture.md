@@ -33,6 +33,28 @@ Ise receipt samjho. Har product ka price × quantity add karke subtotal banta ha
 Install workspace dependencies, set sample server environment and run MongoDB. Seed the eight sample products. In development, start Express and the Vite client in separate terminals. Vite proxies `/api` to local Express. Build mode assembles client assets for Express to serve. `npm test` runs Node checkout tests without MongoDB. Manual walkthrough: browse, filter/sort, add items, edit quantities, reload, enter demo customer information and confirm order reference and total.
 
 
+### Real-life example — Ordering two notebooks in the supplied starter
+
+Guest selects two notebooks at $18 each. Follow the actual starter request across React, Express and MongoDB.
+
+1. Add product stores ID and quantity in local cart state. Client can display 3600 cents subtotal and 500 cents shipping estimate.
+2. Click Place demo order submits customer object and product ID + quantity pairs. Client-side displayed price does not become source of truth.
+3. Express validates body. Controller finds DB products and builds order line snapshots with actual prices.
+4. Server computes 1800 × 2 = 3600, shipping 500 because below 7500 and subtotal positive, final 4100.
+5. Backend saves order, then sends 201 with ID, totalCents and status. React show confirmation, then clears bag on success.
+6. If server finds different catalog price, persisted order totals reflect DB values. Client/server estimates and persisted totals should be checked against actual request path.
+
+Exercise ₹499 and code $75 are independently verified rules. Future edits need client estimate and server counts kept consistent.
+
+### Markdown diagram
+
+```mermaid
+flowchart TD
+  N0["React catalog and bag"] --> N1["POST API orders"] --> N2["Validate customer and quantity"] --> N3["Lookup DB prices"] --> N4["Save snapshots and totals"] --> N5["201 and confirmation"]
+```
+
+Plain-text flow: React catalog and bag → POST API orders → Validate customer and quantity → Lookup DB prices → Save snapshots and totals → 201 and confirmation.
+
 ## Code/Formula Breakdown
 
 Starter `server/utils/checkout.js` se `calculateTotals`, Hinglish comments ke saath.

@@ -31,6 +31,27 @@ Socho teammate ko help ke liye ticket bhej rahe ho. Relevant files aur behavior 
 “Cart aur sorting improve karo” ka scope open hai. Pehle current sort locate karwao aur explanation maango. Agla prompt A to Z implementation ko existing options preserve karne ke saath define kare. Last prompt build, category check aur manual steps le. Is pattern mein prompt size, clarity aur verification ek hi exercise mein practice hote hain.
 
 
+### Real-life example — Recovering an overloaded coding chat
+
+A student asks “fix checkout, redesign cart, add login and wishlist” and attaches full repo including local config. Response proposes unrelated changes and misses shipping equality.
+
+1. Remove secrets and use sanitized relevant excerpt. Share only code you can share.
+2. Split into requests. First “inspect current shipping calculation and explain boundary behavior.” Later ask about actual change.
+3. Provide specific expected values and preserve existing behavior. Keep rupees exercise and actual starter cents rule distinct.
+4. Long thread recap: current file, current rule, expected tests, what is already confirmed. No need to repeat unrelated debate.
+5. Generated change acceptance: read diff, run tests/build as relevant, manually verify workflow. Never treat verbal pass claim as sole evidence.
+
+Five slide mistakes are preventable at different steps: safe input, focused scope, context carryover and independent review.
+
+### Markdown diagram
+
+```mermaid
+flowchart TD
+  N0["Redact input"] --> N1["Select one task"] --> N2["Supply evidence and constraints"] --> N3["Review proposed change"] --> N4["Run targeted checks"]
+```
+
+Plain-text flow: Redact input → Select one task → Supply evidence and constraints → Review proposed change → Run targeted checks.
+
 ## Code/Formula Breakdown
 
 Review flow: targeted prompt → generated diff padho → relevant test/build → actual behavior check karo. Placeholder jaise `YOUR_API_KEY` example samjhane ke liye kaafi hai.

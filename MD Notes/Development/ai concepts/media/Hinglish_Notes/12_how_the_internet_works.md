@@ -31,6 +31,31 @@ Client se server tak right-pointing arrow par **Req** hai. Server se client ki t
 ISP internet connectivity deta hai. DNS domain lookup ka system hai. Phone analogy mein connection service aur number dhoondhne wali directory ke roles alag samjho. Board ka `142.250.183.14` yahan lesson ka diagram label hai. PDF ke examples `49.36.12.8` aur `devtube.com` bhi isi relationship ko practice karwate hain.
 
 
+### Real-life example — College timetable website pehli baar open karna
+
+Student phone hotspot se timetable site ka URL open karta hai. Browser ko display page, styles aur scripts chahiye.
+
+1. Student ka ISP device ko internet connection deta hai. Network access aa jaane se site ka address automatically known nahi hota.
+2. DNS lookup domain ka IP resolve karta hai. Port URL ya protocol default ke hisaab se service select karta hai. DNS ko basic web flow mein port lookup assume mat karo.
+3. Browser connection establish karta hai aur HTTP request send karta hai. HTTPS flow mein encryption connection par data protect karti hai.
+4. Server response mein page ya error de sakta hai. HTML came back to browser means server reply mil gaya. CSS/JS or API requests separately fail ho sakti hain.
+5. User ko blank page mile toh DNS failure, failed connection, response error aur frontend JavaScript error ko same bucket mein mat rakho. Har step ka observed outcome dekho.
+
+DNS resolve failure mein server tak HTTP request pahunchi hi nahi ho sakti. API 404 mein response mil chuka hai, isliye problem different step mein hai.
+
+### Markdown diagram
+
+```mermaid
+flowchart LR
+  U["User browser"] -->|"Domain lookup"| D["DNS"]
+  D -->|"Resolved IP"| U
+  I["ISP connectivity"] -.-> U
+  U -->|"HTTP or HTTPS request to IP and port"| S["Web server"]
+  S -->|"Response with HTML, CSS or JS"| U
+```
+
+Plain-text flow: Browser domain → DNS resolves IP → Browser connects to service port → HTTP request → Server response → Browser renders assets.
+
 ## Code/Formula Breakdown
 
 Board par `142.250.183.14` diagram ka example label hai. PDF mein IP `49.36.12.8`, port `:3000` aur domain `devtube.com` examples hain. `Req` browser se server jaata hai aur `Res` wapas browser tak aata hai.

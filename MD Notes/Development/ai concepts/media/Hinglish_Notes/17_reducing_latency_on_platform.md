@@ -31,6 +31,35 @@ Board ke bottom left par globe aur alag highlighted spots hain. Ye CDN locations
 Analogy: Redis counter ke paas frequently used file rakhne jaisa hai. CDN same printed material different city branches mein rakhne jaisa hai.
 
 
+### Real-life example — Exam lecture do alag cities se watch karna
+
+Mumbai aur Guwahati ke students same recorded lecture open karte hain. Platform ki catalog request fast ho sakti hai while video start still slow.
+
+1. Request total delay ka breakdown karo. Network travel, backend work, database read aur video file transfer different parts hain. Board ke 50–100 ms aur <10 ms illustrative segment values hain.
+2. Catalog title/thumbnail URL repeated read hai. Backend Redis check karta hai. Hit par cached data reuse, miss par DB read aur reusable result cache ho sakta hai.
+3. Teacher title edit kare toh stale cached value ka question uthta hai. Implementation expiry ya update ke baad refresh choose kar sakti hai. Revision ke liye point: fast response aur latest data dono check karo.
+4. CDN region ke closer file copy serve kar sakta hai. First cache miss case mein origin se content laana pad sakta hai.
+5. Redis hit aur CDN hit same signal nahi. Redis backend data lookup fast karta hai. CDN user-facing media/static file path shorten kar sakta hai.
+6. Measure sample comparison: if request segments 70 ms network, 8 ms DB, 20 ms processing, simple serial total 98 ms. DB read 8 se 2 ho toh comparable simplified total 92 ms. Real trace mein overlap aur more hops ho sakte hain.
+
+Ask kaunsa wait reduce karna hai: video asset transfer, repeated catalog read, ya network travel. Answer cache placement guide karta hai.
+
+### Markdown diagram
+
+```mermaid
+flowchart LR
+  U["Student browser"] -->|"Media request"| C["Nearby CDN location"]
+  C -->|"File cache miss"| O["Media origin"]
+  U -->|"Catalog API call"| L["Load Balancer"]
+  L --> B["Backend"]
+  B --> R{"Redis cache hit?"}
+  R -->|"Yes"| S["Return cached result"]
+  R -->|"No"| D["Read database"]
+  D --> W["Save reusable result and return"]
+```
+
+Plain-text flow: Student in a region → Nearby CDN for media or browser API call → Backend checks Redis → DB on cache miss → Response.
+
 ## Code/Formula Breakdown
 
 1. Request load balancer se backend tak aati hai.

@@ -28,6 +28,28 @@ Socho ek user video list open karta hai, ek app server down hai aur doosre user 
 Analogy: ek friend ko app diagram samjha rahe ho. Har answer ke saath diagram par relevant box point karo.
 
 
+### Real-life example — Campus video portal self-check
+
+Live class join karte hi app overload aur stale data report karta hai. Tumhe diagrams se batana hai kis symptom ko kaunsi layer trace karegi.
+
+1. Domain timeout: first DNS lookup aur reachable address check. Why? Name missing means HTTP route test may not be meaningful yet.
+2. One server unavailable: Load Balancer healthy instance select kar sakta hai. Ask which shared dependencies still need to be healthy.
+3. Correct account, denied delete: authorization may be functioning as intended. Identity and permission check separate explain karo.
+4. Video chunks distant origin se slow: CDN location relationship draw karo. Catalog repeated reads slow hon toh Redis path different hai.
+5. Score update appears late: polling interval vs server push discuss karo.
+6. Students ask transcript question: retrieval and model call sequence draw karo. RAG, LLM API aur MCP ka role each one line mein explain karo.
+
+Practice answers ko underlying mechanism ke saath justify karo. Original quiz questions source mein visible nahi hain.
+
+### Markdown diagram
+
+```mermaid
+flowchart TD
+  N0["Reported symptom"] --> N1["Trace request path"] --> N2["Pick relevant layer"] --> N3["Verify evidence"] --> N4["Explain corrected behavior"]
+```
+
+Plain-text flow: Reported symptom → Trace request path → Pick relevant layer → Verify evidence → Explain corrected behavior.
+
 ## Code/Formula Breakdown
 
 - **Name to IP?** DNS.

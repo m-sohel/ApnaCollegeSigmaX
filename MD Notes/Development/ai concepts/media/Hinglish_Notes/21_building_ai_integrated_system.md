@@ -33,6 +33,35 @@ Screenshot existing flow preserve karta hai: client DNS se address resolve karta
 Open-book analogy mein document retrieval relevant page kholne jaisa hai. Model answer likhne wala step hai. MCP standard connector ka role play kar sakta hai.
 
 
+### Real-life example — Video Q&A assistant inside a course portal
+
+Student poochta hai “Teacher ne horizontal scaling kab explain ki?” Transcript mein relevant lines available hain. Platform backend se grounded reply banana goal hai.
+
+1. Existing browser request path through gateway and load balancer use karo. Backend check karta hai student video access kar sakta hai.
+2. RAG retrieval step matching transcript passage nikaalta hai. Video title, timestamp and exact passage answer ke context mein send ho sakte hain.
+3. LLM API question plus passage input leta hai. Backend generated answer retain/check kar sakta hai and browser show karta hai.
+4. Agentic flow mein tool-driven multiple steps possible hain: find candidate video, read matching transcript, collect timestamps then compose. Fixed single retrieve-then-answer flow RAG ka straightforward example hai.
+5. MCP tool/data connection standard hai. Connection allow hona automatically user's permission prove nahi karta. Backend intended access scope decide karta hai.
+6. Docker app package kar sakta hai. Kubernetes app containers run, restart and scale karta hai. CI/CD changes test aur deployment workflow automate kar sakta hai. Ye shipping roles AI answer ki individual generation se separate hain.
+
+Agar relevant passage nahi milta, grounded answer ko missing evidence signal karna useful hai. Model ka plausible timestamp original transcript verification replace nahi karta.
+
+### Markdown diagram
+
+```mermaid
+flowchart LR
+  C["Student asks question"] --> G["Existing app entry path"]
+  G --> B["Backend checks access"]
+  B --> R["Retrieve transcript passages"]
+  R --> P["Question and retrieved evidence"]
+  P --> L["LLM API"]
+  L --> V["Backend returns answer"]
+  V --> C
+  T["Optional MCP-connected tools"] -.-> R
+```
+
+Plain-text flow: Student question → App checks access → Retrieve transcript → LLM API uses question and passage → Answer with timestamp.
+
 ## Code/Formula Breakdown
 
 Screenshot ka path `Client → WAF → API Gateway → Load balancer → Backend` hai. PDF ke AI concepts se ek flow banta hai: `Backend → relevant transcript retrieve → LLM API ko question + context → response`. AI call screenshot mein alag box ke roop mein dikhayi nahi gayi hai.

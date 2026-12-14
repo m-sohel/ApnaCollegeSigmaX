@@ -30,6 +30,34 @@ Ise gate, reception aur counter ki checks jaisa samjho. Har stop ka apna kaam ha
 `GET /api/videos` list maangta hai. `DELETE /api/videos/v1` specific video par state-changing action hai. Gate layers traffic check kar sakti hain, aur backend exact user/action permission decide karta hai. Building analogy mein gate, reception aur authorized room access ke checks ko ek saath yaad rakho.
 
 
+### Real-life example — School video library mein admin delete
+
+Teacher old uploaded lesson remove karna chahta hai. Same platform par students video list read kar rahe hain aur normal traffic gate se aata hai.
+
+1. WAF front side par incoming web traffic ke filtering rules apply karta hai. Allowed request forward ho sakti hai.
+2. Gateway API request receive karta hai aur configured limit check kar sakta hai. Lecture board ka requests/minute label teaching example hai.
+3. Load Balancer healthy backend choose karta hai. Security decisions backend ki specific role and input checks se complete hote hain.
+4. GET /api/videos listing request hai. DELETE /api/videos/v1 ek specific record affect karta hai. Auth identity aur permission dono check karo.
+5. API route expected video ID form validate karta hai. Delete allowed hone par DB mutation ho sakti hai. Subsequent list ke cache state ka bhi application ko dhyan rakhna hai.
+6. Reviewing such design mein check karo each layer ka scope: edge traffic filter, rate guard, server selection, user action permission and input.
+
+Authorized teacher ke valid request aur viewer ke same request ka difference backend permission decision par dikhega.
+
+### Markdown diagram
+
+```mermaid
+flowchart LR
+  C["Client"] --> W["WAF"]
+  W --> G["API Gateway"]
+  G -.-> R["Per-minute rate limit"]
+  G --> L["Load Balancer"]
+  L --> A{"Backend AUTH and input checks"}
+  A -->|"Allowed"| D["Cache or database"]
+  A -->|"Denied"| X["Reject request"]
+```
+
+Plain-text flow: Client request → WAF → API Gateway checks limit → Load Balancer → Backend AUTH and input handling → Cache or database.
+
 ## Code/Formula Breakdown
 
 - `GET /api/videos` video list maangta hai.

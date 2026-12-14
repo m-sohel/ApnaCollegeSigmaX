@@ -35,6 +35,28 @@ Socho original prompt ek sample ticket hai. Replace bracketed app name aur path 
 Complete guided versions [Prompt like a Pro](26_prompt_like_a_pro.md), [Prompting Fundamentals](27_prompting_fundamentals.md), [Strategies for Devs](28_strategies_for_devs.md) aur [Part 2](30_applying_strategies_on_code_part_2.md) mein hain.
 
 
+### Real-life example — Choosing the right lecture prompt before coding
+
+Junior team has three tickets: wishlist requirements unclear, sort feature understood, and message wording fixed.
+
+1. Set starting preamble for repo scope and small changes.
+2. Wishlist goes to Q&A because acceptance conditions need decisions. Part 1 screenshot confirms eventual specific wishlist behavior.
+3. Sort goes to chaining because current behavior needs inspection before addition and combined category testing afterward.
+4. Cart copy goes to few-shot because input/output examples specify expected strings.
+5. For compare-only work, quantity UI Pros & Cons or Clear cart three-option comparison exits with a recommendation. Shipping boundary exercise exits with a fix and test evidence.
+6. Use page links in source index to retrieve the appropriate full prompt and preserve its output contract.
+
+Prompt index ka point exact technique quickly retrieve karna hai. Ticket ko force karke ek same template mein fit karna zaroori nahi.
+
+### Markdown diagram
+
+```mermaid
+flowchart TD
+  N0["Read ticket"] --> N1["Select matching PDF prompt"] --> N2["Fill project details"] --> N3["Ask for expected deliverable"] --> N4["Check output"]
+```
+
+Plain-text flow: Read ticket → Select matching PDF prompt → Fill project details → Ask for expected deliverable → Check output.
+
 ## Code/Formula Breakdown
 
 Practice sequence: baseline behavior inspect karo → change decide karo → expected output define karo → tests aur manual checks se verify karo. PDF mein strategy prompts instructions, comparison choices aur input-output examples ke form mein hain.

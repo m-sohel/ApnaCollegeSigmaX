@@ -23,6 +23,28 @@ Ise whiteboard practice samjho. Pehle apne words mein batao ki LLM response kais
 Ise viva jaisa try karo. Answer dekhne se pehle ek small example bol do.
 
 
+### Real-life example — Helpdesk scenario se viva revision
+
+College event assistant ko yesterday ka registration notice diya gaya. Aaj office updated schedule release karta hai. Same question par latest date use karwana hai.
+
+1. Identify the task: current notice se response draft karna GenAI output hai.
+2. Language model text input handle karta hai. The target is a short reply, so expected format specify karo.
+3. New notice context mein add karo. Har updated notice ke liye model parameters change karna necessary nahi hota.
+4. Agar latest date miss ho, context window aur actual supplied message inspect karo. Old date conflicting ho toh authority aur timestamp clear karo.
+5. Transformer attention notice aur question ke parts combine kar sakti hai. Verification mein generated date ko latest notice se directly compare karo.
+6. Try this without reading: context window double hone par learned parameter count badhega? Ye separate model properties hain.
+
+Self-check ka strongest answer har term ko actual step se connect karta hai. Definitions ke saath one example bolkar practice karo.
+
+### Markdown diagram
+
+```mermaid
+flowchart TD
+  N0["User question"] --> N1["Find latest notice"] --> N2["Fit input context"] --> N3["Draft answer"] --> N4["Verify the exact date"]
+```
+
+Plain-text flow: User question → Find latest notice → Fit input context → Draft answer → Verify the exact date.
+
 ## Code/Formula Breakdown
 
 - **Output ki unit?** Token.

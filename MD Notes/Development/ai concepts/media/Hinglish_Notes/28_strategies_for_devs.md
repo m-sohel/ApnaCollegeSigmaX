@@ -27,6 +27,33 @@ Socho senior tumhe pehle design choices samjhata hai, phir examples se expected 
 Analogy: requirement open ho toh senior pehle sawaal poochta hai, options clear ho toh compare karta hai, aur rules fixed hon toh examples dekar consistency check karta hai.
 
 
+### Real-life example — Online bookstore ke three AI prompts
+
+Team wishlist behavior decide karegi, checkout quantity picker compare karegi aur shipping message implement karegi. Work type ke hisaab se strategy pick karo.
+
+1. Wishlist unclear hai. Q&A prompt asks persistence, empty state, product card action and post-add behavior only when code cannot answer. After decisions, acceptance criteria review karo.
+2. Quantity known alternatives hain. Pros & Cons with two benefits/trade-offs each. Existing stock/max constraint ya keyboard behavior verify karna comparison ko concrete karta hai.
+3. Shipping wording fixed hai. Few-shot inputs 0, 300, 499 and 800 coverage show karte hain. Exact threshold example regression prevent karta hai.
+4. Starter preamble small changes, relevant code first, simple JavaScript and approval for scope additions defines working style.
+5. Decide whether request is asking for options, missing requirement answers, or implementation. Assistant output should match stage.
+
+Strategy naam se zyada important expected outcome hai: agreed behavior, ranked options, ya exact function output.
+
+### Markdown diagram
+
+```mermaid
+flowchart TD
+  A["New task"] --> B{"What do you need first?"}
+  B -->|"Missing requirements"| C["Q and A"]
+  B -->|"Two known choices"| D["Pros and Cons"]
+  B -->|"Exact outputs from examples"| E["Few Shot"]
+  C --> F["Review agreed behavior"]
+  D --> G["Review recommendation"]
+  E --> H["Verify expected output strings"]
+```
+
+Plain-text flow: Identify task type → Q and A for decisions or Pros and Cons for choices or Few Shot for examples → Review deliverable → Implement when requested.
+
 ## Code/Formula Breakdown
 
 Starter prompt mein senior MERN engineer ka role, relevant code pehle padhna, simple JavaScript, small edits aur unfamiliar React syntax ki explanation maango. PDF example extra packages, unrelated changes aur add-ons ke liye pehle reason aur approval maangta hai.

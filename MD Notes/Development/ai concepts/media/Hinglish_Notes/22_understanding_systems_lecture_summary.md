@@ -32,6 +32,29 @@ Revision ke liye ek video request ko parcel samajhkar har stop par uske saath ky
 **Page 5.** Architecture figure mein DNS, Client Frontend, WAF, API Gateway, Rate Limiting, Load Balancer, Servers 1–4 (Auth/Backend), Cache/Redis aur Database ko follow karo.
 
 
+### Real-life example — Do-minute systems walkthrough as an interview example
+
+Interviewer poochta hai ki college recorded-lecture platform ko browser se database tak kaise design karoge. PDF ke eight sections ko ek continuous explanation mein use karo.
+
+1. Start with client/server, HTTP(S), DNS, IP, port aur cloud machine.
+2. React frontend, Express Node backend, MongoDB persistence aur API contract describe karo.
+3. Auth identity, action permission aur password hashing ka role example se do.
+4. Scaling mein single bigger server vs horizontal app instances aur load balancer explain karo.
+5. Cache and CDN ko two delays se map karo. Diagram ka DB aur browser timing illustrative numbers hain.
+6. Polling and WebSocket message flow draw karo. CI/CD, Docker, Kubernetes aur AI tooling ko app evolution ke next steps se jodo.
+7. Full architecture se final route trace karo. WAF, gateway rate limit, LB, servers, Redis and database ke labels place karo.
+
+Interview answer ka anchor ek request hai. Random definitions bolne ke bajaye har term ko us request ke path mein place karo.
+
+### Markdown diagram
+
+```mermaid
+flowchart TD
+  N0["Client and DNS"] --> N1["WAF and gateway"] --> N2["Load Balancer"] --> N3["Auth backend"] --> N4["Redis and DB"] --> N5["Response"]
+```
+
+Plain-text flow: Client and DNS → WAF and gateway → Load Balancer → Auth backend → Redis and DB → Response.
+
 ## Code/Formula Breakdown
 
 PDF page 5 par rate limiting API Gateway ke side mein hai. `GET /api/videos` aur `DELETE /api/videos/v1` sample requests hain. Four backend servers ka group Redis cache aur database se two-way baat karta hai.

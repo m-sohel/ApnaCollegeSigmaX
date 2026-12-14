@@ -28,6 +28,27 @@ Socho kisi friend ko video platform ka link diya. Friend ka browser domain resol
 Cloud ko rent wale shop space jaisa samjho. Machine ek assigned location hai. Us par chalne wala app customer requests handle karta hai.
 
 
+### Real-life example — Placement webinar app ki hosting
+
+College placement cell private laptop se webinar information site run karti thi. Laptop off hone par students site access nahi kar paate the. Team app ko cloud machine par run karne ka flow plan karti hai.
+
+1. Cloud machine ek rented running environment deti hai. App server process wahan start hona chahiye. Machine available hona aur process healthy hona separate conditions hain.
+2. Domain ko deployment address se map karo. Browser IP resolve karke service port se connect karta hai.
+3. Request aane par backend HTML, CSS aur JavaScript files deliver kar sakta hai. Browser create/render step user device par hota hai.
+4. Initial deployment check remote device se karo. Server personally open ho jaana kaafi nahi jab students DNS name se aate hain.
+5. App response aur data freshness separately confirm karo. Cloud hosting se permanent data storage arrangement automatically define nahi hota. Agla lecture DB ko architecture mein add karta hai.
+
+Live hosting ka minimum path domain, running service aur successful response hai. Har arrow ko independently test kar sakte ho.
+
+### Markdown diagram
+
+```mermaid
+flowchart TD
+  N0["Cloud machine runs app"] --> N1["Domain resolves to destination"] --> N2["Student browser sends request"] --> N3["App returns web files"] --> N4["Browser shows site"]
+```
+
+Plain-text flow: Cloud machine runs app → Domain resolves to destination → Student browser sends request → App returns web files → Browser shows site.
+
 ## Code/Formula Breakdown
 
 `DNS → IP` address lookup hai. Diagram `IP + Port` ko connection destination ke roop mein dikhata hai. Port URL ya protocol ke default se bhi choose ho sakta hai. `Client → Server → Client` request-response ka round trip hai.

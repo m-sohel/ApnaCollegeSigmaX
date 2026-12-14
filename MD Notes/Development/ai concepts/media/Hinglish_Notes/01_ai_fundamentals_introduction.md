@@ -6,7 +6,7 @@ Is module mein AI se shuru karke GenAI, LLMs aur Transformer tak jaoge. Phir mod
 
 ## Detailed Notes (with analogies)
 
-Source mein lecture ka title dikh raha hai. Neeche usi topic ka short concept recap hai.
+Source mein lecture ka title dikh raha hai. Neeche usi topic ka concept walkthrough aur real-life application hai.
 
 Socho pehle tool ka naam samajh rahe ho, phir dekh rahe ho ki woh andar se kya karta hai aur kaam mein kahan fit hota hai. Yahi is module ka flow hai.
 
@@ -26,6 +26,28 @@ Socho tum prompt dete ho, “Mere project delay ke liye ek polite email draft ba
 
 Screenshot mein introduction lecture ka title aur sidebar order dikhte hain. Ye example aage ke supplied prompt lesson se liya gaya orientation example hai.
 
+
+### Real-life example — Ek college helpdesk ka AI assistant
+
+College fest ke volunteers ko same questions roz mil rahe hain: registration kab close hai, fee kitni hai, aur venue kahan hai. Tumhara goal hai AI se aisa draft banwana jise volunteer check karke bhej sake. Is small problem ko poore module ke beech reference example bana lo.
+
+1. **GenAI** registration question ke liye ek naya reply draft karta hai. Agar exact date chahiye, brief mein current notice ki date do.
+2. **LLM** question aur notice ko language inputs ki tarah process karta hai. “Can I register after Friday?” aur “Friday ke baad entry milegi?” same kind ki request ho sakti hai.
+3. **Next-token generation** draft ko chhote sequential steps mein banati hai. Answer screen par stream ho raha ho toh tumhe text dheere-dheere aata dikhega.
+4. **Transformer attention** question aur notice ke related parts connect karne mein help karti hai. Deadline ke question mein venue wali line secondary hai.
+5. **Parameters** model ke learned numbers hain. **Context window** ke andar aaj ka notice aur question fit hote hain. Notice update karne ka easiest route prompt mein correct version dena hai.
+6. **Review** mein volunteer notice ke saath date aur fee match karta hai. Is example mein reply ka fluent hona aur actual rule sahi hona do separate checks hain.
+
+Agar notice mein fee missing hai, sourced reply fee ko unconfirmed mark kare. Is example se tum prompt context aur output review dono revise kar sakte ho.
+
+### Markdown diagram
+
+```mermaid
+flowchart TD
+  N0["Question aur latest notice"] --> N1["LLM reads context"] --> N2["Draft generated"] --> N3["Volunteer verifies dates"] --> N4["Reply ready"]
+```
+
+Plain-text flow: Question aur latest notice → LLM reads context → Draft generated → Volunteer verifies dates → Reply ready.
 
 ## Code/Formula Breakdown
 

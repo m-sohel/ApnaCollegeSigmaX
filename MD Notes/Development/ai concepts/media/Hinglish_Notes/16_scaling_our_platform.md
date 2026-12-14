@@ -36,6 +36,41 @@ Ek bada billing counter vertical hai. Zyada billing counters kholna horizontal h
 Ek cashier ko faster machine dena vertical hai. Four counters kholkar customers ko available counter par bhejna horizontal hai. Four counters waale diagram mein common stockroom shared DB hai, isliye diagram specifically app servers ki scaling illustrate karta hai.
 
 
+### Real-life example — Result day traffic spike
+
+Exam result open hote hi regular 200 users ki jagah thousands of students same time portal refresh karte hain. Team ko application server capacity badhani hai.
+
+1. Pehle slow part observe karo. App CPU saturated ho toh compute scaling sensible hai. Shared DB already slow ho toh extra app servers usko aur requests bhej sakte hain.
+2. Vertical approach: same server ko more CPU/RAM. Diagram mein box bada hai, incoming flow prominent same server se guzarta hai.
+3. Horizontal approach: multiple app instances behind Load Balancer. Requests ek chosen healthy server ko milti hain. Board ke Server 1 crossed-out example mein Servers 2–4 available hain.
+4. User ek result view karte waqt uska request healthy server handle kar sakta hai. Shared DB results ka source rahta hai.
+5. After scaling, app availability aur backend/DB time measure karna helpful hai. Server count ya CPU size outcome ka intermediate metric hai.
+6. Both board diagrams reproduce karte waqt DNS/client, response arrow aur DB ko preserve karo. Scaling change mainly between client and app servers hai.
+
+Vertical single machine diagram aur horizontal group dono ko dekho. Horizontal app tier failure tolerate kar sakta hai jab remaining components reachable hon.
+
+### Markdown diagram
+
+```mermaid
+flowchart TB
+  subgraph V["Vertical scaling"]
+    A["Browser"] --> B["One bigger server with AUTH and backend"]
+    B <--> C["Database"]
+  end
+  subgraph H["Horizontal scaling"]
+    D["Browser"] --> E["Load Balancer"]
+    E -.->|"Unavailable"| F["Server 1 down"]
+    E --> G["Server 2"]
+    E --> H3["Server 3"]
+    E --> I["Server 4"]
+    G <--> J["Shared database"]
+    H3 <--> J
+    I <--> J
+  end
+```
+
+Plain-text flow: Browser request → Load Balancer → Healthy server 2 3 or 4 → Shared DB → Response.
+
 ## Code/Formula Breakdown
 
 Vertical: `Client ⇄ bigger server ⇄ DB`. Horizontal: `Client ⇄ Load balancer ⇄ healthy server ⇄ DB`. DNS lookup aur response ka browser flow pehle jaisa rehta hai.

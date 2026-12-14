@@ -25,6 +25,27 @@ Chat app woh interface hai jisme tum message type karte ho. LLM message aur avai
 Autocomplete analogy yahan prediction ka starting point samjhati hai. LLM longer context se email, explanation aur code draft jaisi responses bhi compose kar sakta hai.
 
 
+### Real-life example — Housing society maintenance inbox
+
+Tenants messages alag styles mein bhejte hain. “Third floor ka lift button jam hai” aur “Lift level 3 button does not respond” ko comparable language requests samjha ja sakta hai. Society manager ko issue category, location aur one-line draft reply chahiye.
+
+1. LLM ko raw message aur response format do. Format mein issue, reported location aur reply draft fields ho sakti hain.
+2. Model semantic similarity use karke both phrasings ko lift issue ke category mein map kar sakta hai.
+3. “Third floor” aur “level 3” text se copy hone chahiye. Door number missing ho toh message se guess karne ke bajaye clarification ke liye tag karna practical hai.
+4. LLM output ko maintenance booking system mein actual ticket create karne se pehle app validate kar sakti hai. Language interpretation aur backend action alag steps hain.
+5. Agar same event ke two complaints aaye, possible duplicate identify karna aur final merge approve karna society ke workflow ka decision hai.
+
+Language fluency useful hai, lekin model ke paas current elevator repair status tabhi hoga jab platform us data ko request context mein provide kare.
+
+### Markdown diagram
+
+```mermaid
+flowchart TD
+  N0["Tenant message"] --> N1["LLM processes wording"] --> N2["Structured draft"] --> N3["App validates fields"] --> N4["Manager routes ticket"]
+```
+
+Plain-text flow: Tenant message → LLM processes wording → Structured draft → App validates fields → Manager routes ticket.
+
 ## Code/Formula Breakdown
 
 `Large` model ke scale ko, `Language` text ke saath kaam ko aur `Model` trained system ko refer karta hai.

@@ -25,6 +25,27 @@ Bottom purple layer Level 100 **Conversational AI** hai, jise board par underlin
 Ek MERN app mein tum pehle chat mein wishlist behavior discuss kar sakte ho. LLM API level par app backend khud model call kar sakta hai. Assistant-led development mein model project ke code layout aur test commands ke context mein bhi kaam karta hai.
 
 
+### Real-life example — Student club registration site ki AI learning path
+
+Team first landing page ship karna chahti hai, aur AI platform ka complete architecture abhi build nahi kar rahi.
+
+1. Conversational AI se form validation aur component structure samjho. Quality feedback ke liye relevant code aur observed symptom do.
+2. AI App Builder workflow mein event form ka initial prototype generate ho sakta hai.
+3. LLM API stage par app backend submitted short description ko draft announcement bana sakta hai.
+4. AI-assisted Development mein coding assistant repo context ke saath small edits aur checks propose karega.
+5. AI Engineering mein consistent inputs, output review, source data aur safe permissions system design ke decisions ban jaate hain.
+
+Pyramid ke har layer par same college app ka ek action yaad rakho.
+
+### Markdown diagram
+
+```mermaid
+flowchart TD
+  N0["100 chat foundation"] --> N1["200 app builder"] --> N2["300 API integration"] --> N3["400 assisted development"] --> N4["500 AI engineering"]
+```
+
+Plain-text flow: 100 chat foundation → 200 app builder → 300 API integration → 400 assisted development → 500 AI engineering.
+
 ## Code/Formula Breakdown
 
 `100 → 200 → 300 → 400 → 500` wahi roadmap hai jo AI for Developers lecture mein horizontal line par tha. Is baar order bottom to top hai.

@@ -30,6 +30,27 @@ Product heart click karo, header se Wishlist kholo aur item confirm karo. Refres
 Bookmark aur shopping bag ko alag boxes samjho. Same product dono mein ho sakta hai. Bag action favorite list ko khud clear nahi karta.
 
 
+### Real-life example — Bookmarked product regression check
+
+Customer favorites mug, buys it later and comes back the next morning. Demo wishlist should still show favorite after bag action and refresh.
+
+1. Initial state: show inactive heart. Clicking heart update function current list reads and produces a new array with selected ID if add action is chosen.
+2. UI may show desired state immediately. Persistence effect saves wishlist, which browser same storage context can read after reload.
+3. Navbar toggles to Wishlist. Item still visible after bag addition, because cart behavior and wishlist behavior have distinct UI purposes.
+4. Empty and mobile views verify separately. Empty list may show a message; narrow screen should leave actions usable.
+5. Separate reports: unit checks pass, build initially blocked on missing Vite, later dependencies installed and preview opens. Browser manual replay gives additional user-facing confidence.
+
+Annotated screenshot snippets show syntax pattern, while starter repo files describe the baseline. Demo status and actual current working copy should be read on their own evidence.
+
+### Markdown diagram
+
+```mermaid
+flowchart TD
+  N0["Favorite heart"] --> N1["React state callback"] --> N2["Wishlist UI updated"] --> N3["Browser storage saved"] --> N4["Reload"] --> N5["Wishlist restored"]
+```
+
+Plain-text flow: Favorite heart → React state callback → Wishlist UI updated → Browser storage saved → Reload → Wishlist restored.
+
 ## Code/Formula Breakdown
 
 Screenshot mein `useState` favorites rakhta hai, `useEffect` favorites change hone par save karta hai, `setWishlist(previous => ...)` latest state se update karta hai aur `[...previous, id]` list copy karke ID add karta hai. Neeche visible syntax ko ek line mein joda hai. `id` selected product ki ID hai.

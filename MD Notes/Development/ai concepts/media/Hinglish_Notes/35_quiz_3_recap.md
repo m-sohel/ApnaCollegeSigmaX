@@ -26,6 +26,28 @@ Socho tum PromptShop mein chhota change karwana chahte ho. Pehle task aur desire
 Analogy: is quiz ko ek mock code review samjho. Sirf strategy naam yaad karne ke saath ek concrete example aur acceptance check bolna practice karo.
 
 
+### Real-life example — A junior hands over one complete PromptShop improvement
+
+Review sample scenario: rename sorting choices or add Name A to Z, with requirement to preserve existing catalog behavior.
+
+1. State current behavior with evidence from App.jsx and tested UI.
+2. Provide task, role, context, format and constraints.
+3. Chain prompts inspect, implement, verify. Category and existing sorting tested alongside new option.
+4. Reviewer checks false API claims, unnecessary refactor and missed constraints. If requirement uncertain, first ask Q&A.
+5. Add one boundary exercise: why different unit thresholds in PDF and starter matter. Provide correct at-threshold expected outputs in each.
+6. Review diff and screenshots against observed action. This practical quiz tests both prompting and code outcome.
+
+Correct self-check answer includes why technique fits and what evidence would make you accept the output.
+
+### Markdown diagram
+
+```mermaid
+flowchart TD
+  N0["Describe ticket"] --> N1["Choose strategy"] --> N2["Verify existing behavior"] --> N3["Review changed behavior"] --> N4["Explain evidence"]
+```
+
+Plain-text flow: Describe ticket → Choose strategy → Verify existing behavior → Review changed behavior → Explain evidence.
+
 ## Code/Formula Breakdown
 
 - **Role ke baad prompt fundamentals mein kya aata hai?** Context, Format aur Constraints.

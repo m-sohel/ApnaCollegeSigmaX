@@ -6,7 +6,7 @@ LLM input ko tokens mein process karta hai aur ek baar mein ek naya token genera
 
 ## Detailed Notes (with analogies)
 
-Source mein lecture ka title dikh raha hai. Neeche usi topic ka short concept recap hai.
+Source mein lecture ka title dikh raha hai. Neeche usi topic ka concept walkthrough aur real-life application hai.
 
 Token word, word ka part, ya punctuation ho sakta hai. Socho sentence complete karte waqt tum pehle likhe words dekhte ho. Model bhi available tokens se agle token ki probabilities estimate karta hai.
 
@@ -30,6 +30,28 @@ Generation kisi stopping condition par rukti hai. Output ko app readable text ke
 
 Imagine context mein “The launch moves from 10 December to” aata hai. Agar prompt ne revised date 20 December di ho, output us date ko complete kar sakta hai. “20”, “December” aur punctuation ka exact split tokenizer par depend karega. Yeh sequence process samjhane ka example hai.
 
+
+### Real-life example — Courier tracking reply ko token-by-token trace karo
+
+A customer writes “My parcel status says out for delivery since yesterday.” Support prompt mein confirmed tracking status aur rule diya hai ki delivery time guarantee mat karo.
+
+1. **Tokenizer** customer text, tracking note aur instructions ko token IDs banata hai. Split language aur tokenizer ke vocabulary rules par depend karega.
+2. **Input processing** model ko yesterday aur out for delivery jaisi related information use karne deta hai. Supplied tracking note latest fact ka reference hai.
+3. **Prediction** mein model agle token ke scores produce karta hai. Example continuation “Your parcel is still marked as out for delivery” ke har piece ko turn by turn add kiya ja sakta hai.
+4. **Decoding** ke next step mein selected token output prefix ka part ho jaata hai. Early phrase change ho toh later continuation bhi change ho sakti hai.
+5. **Stopping** end token ya configured output limit par ho sakti hai. Agar output midway cut ho, service ko incomplete answer handle karna hai.
+6. **Validation** tracking metadata se claims compare kar sakti hai. Model ka generated tomorrow 10 AM original tracking source mein na ho toh reply se hatao.
+
+Generation repeat hoti hai; aaj ka tracking lookup external app ka kaam hai. Model learned language use karke supplied status ko customer-friendly sentence bana sakta hai.
+
+### Markdown diagram
+
+```mermaid
+flowchart TD
+  N0["Text and tracking facts"] --> N1["Tokenizer gives IDs"] --> N2["Model scores next token"] --> N3["Selected token extends text"] --> N4["Repeat or stop"] --> N5["Decode and review"]
+```
+
+Plain-text flow: Text and tracking facts → Tokenizer gives IDs → Model scores next token → Selected token extends text → Repeat or stop → Decode and review.
 
 ## Code/Formula Breakdown
 

@@ -29,6 +29,28 @@ Ise friendly code review samjho. Pehle expected behavior agree karo, phir implem
 Imagine friendly code review. “Looks fine” ka claim actual evidence se tie karo. Ek successful build ko expected behavior ke manual check ke saath pair karo.
 
 
+### Real-life example — Generated checkout patch review
+
+AI gives a polished patch that uses a nonexistent helper, says test passed and shifts shipping equality. Reviewer needs a repeatable evaluation.
+
+1. Hallucination: locate helper import and definition before accepting. API-looking names can still be absent.
+2. Outdated knowledge: check project versions and current signatures rather than assuming familiar syntax works everywhere.
+3. Behavioral bug: with valid syntax and build passing, boundary subtotal still needs exact check.
+4. Security: generated backend changes need validation and permissions reviewed at actual request entry points.
+5. Sycophancy: instead of “DB is broken, right?”, ask which data prove each hypothesis. POST success and stale UI lead to a separate state trace.
+6. Overengineering: if request is one comparer or one line, inspect why diff adds unrelated state, libraries or features.
+
+Keep one real signal per failure mode: existence, version, behavior, permission, evidence, scope.
+
+### Markdown diagram
+
+```mermaid
+flowchart TD
+  N0["Read AI claim"] --> N1["Check repo evidence"] --> N2["Run behavior checks"] --> N3["Review security and scope"] --> N4["Accept verified change"]
+```
+
+Plain-text flow: Read AI claim → Check repo evidence → Run behavior checks → Review security and scope → Accept verified change.
+
 ## Code/Formula Breakdown
 
 Shipping threshold check ke liye just below, exactly at aur just above test karo. PromptShop starter ka boundary existing tests mein covered hai.
