@@ -1,0 +1,1 @@
+{"name":"promptshop-server","private":true,"version":"1.0.0","type":"module","scripts":{"dev":"node --watch --env-file-if-exists=.env index.js","start":"node --env-file-if-exists=.env index.js","seed":"node --env-file-if-exists=.env seed.js","test":"node --test tests/*.test.js"},"dependencies":{"express":"^5.1.0","mongoose":"^8.19.0"}}

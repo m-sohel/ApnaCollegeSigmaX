@@ -1,0 +1,1 @@
+{"name":"promptshop","private":true,"version":"1.0.0","type":"module","workspaces":["client","server"],"engines":{"node":">=22.12.0"},"scripts":{"server":"npm run dev -w server","client":"npm run dev -w client","seed":"npm run seed -w server","build":"npm run build -w client","start":"npm start -w server","test":"npm test -w server"}}
